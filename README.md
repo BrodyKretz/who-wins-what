@@ -20,6 +20,32 @@ Lockheed Martin, RTX, Boeing, General Dynamics, Northrop Grumman, Palantir, Andu
 - `data/sample_awards.csv` is a sample of the cleaned data: the ten largest awards for each company.
 - `data/category_totals.csv` is the full set of yearly totals.
 - `figures/` holds the saved figures.
+- `proposal.md` is my project proposal.
+- `report.pdf` is the written report.
+
+## Setup and run
+
+You need Python 3 and Jupyter. The notebooks use `requests`, `pandas`, and `matplotlib`:
+
+```bash
+pip install requests pandas matplotlib jupyter
+```
+
+Start Jupyter from the folder that holds this README, since the notebooks read and write paths like `data/category_totals.csv`:
+
+```bash
+jupyter notebook
+```
+
+To reproduce the results, open `04_analyze.ipynb` and run all cells. It only needs `data/category_totals.csv`, which is in the repo, and it redraws both figures into `figures/`.
+
+To rebuild the data from the API, run the notebooks in order. They need an internet connection and no API key.
+
+1. `01_collect.ipynb` pulls the award records and saves each response to `data/raw/`. It takes about an hour.
+2. `02_clean.ipynb` cleans them into `data/awards_clean.csv` and `data/sample_awards.csv`.
+3. `03_collect_totals.ipynb` pulls the yearly totals into `data/category_totals.csv`. It takes about 20 minutes.
+
+Before you run the collection notebooks, change the email in the `User-Agent` line to your own, so the requests identify you. Every response is saved, so if a run stops halfway, run it again and it picks up where it left off. USAspending keeps updating, so a new pull gives somewhat different numbers than the ones in the report.
 
 ## Data
 
@@ -65,7 +91,7 @@ The analysis in `04_analyze.ipynb` uses the yearly totals rather than the award 
 - **The newer companies don't share one profile.** Palantir is 81% IT and software. Scale AI is 92% R&D and Shield AI is 63% R&D. Anduril looks more like a hardware company, with 58% in hardware buckets and only 8% in IT and software.
 - **The primes still hold more IT and software dollars.** The five primes received $13.9 billion in that bucket against $3.0 billion for the newer companies, which is the surprise the proposal named. It's a tiny part of their business, though, at 0.3% to 3.3%, and Palantir alone ($2.8 billion) received more than Northrop Grumman, Lockheed Martin, or Boeing.
 - **The newer companies depend heavily on one customer.** Scale AI gets 87% of its dollars from the Army, Palantir 72% from the Army, Shield AI 61% from the Air Force, and Anduril 55% from Special Operations Command. Among the primes, only General Dynamics (63% Navy) is in that range.
-- **The newer companies are growing fast from a small base.** Palantir went from $0.14 billion in fiscal 2020 to $1.68 billion in fiscal 2026, and Anduril from $0.03 billion to $0.66 billion. Lockheed Martin alone received $425 billion over the period, against $5.6 billion for all four newer companies combined.
+- **Palantir and Anduril grew fast from a small base.** Palantir went from $0.14 billion in fiscal 2020 to $1.68 billion in fiscal 2026, and Anduril from $0.03 billion to $0.66 billion. Scale AI and Shield AI stayed small with no clear trend. Lockheed Martin alone received $425 billion over the period, against $5.6 billion for all four newer companies combined.
 
 **Cautions.**
 - The awarding branch isn't always the branch that uses the product. The Navy runs the F-35 contracts for all services, including Air Force aircraft, so Lockheed Martin's 49% Navy share overstates its dependence on the Navy.
